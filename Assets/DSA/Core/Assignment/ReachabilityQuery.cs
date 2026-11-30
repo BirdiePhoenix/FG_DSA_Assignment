@@ -20,7 +20,7 @@ namespace FrontierDispatch.Core
             MinPriorityQueue<int> frontier = new MinPriorityQueue<int>();
             
             lowestCosts[startLocationId] = 0;
-            if (!_world.Connections.ContainsKey(startLocationId))
+            if (!_world.Locations.ContainsKey(startLocationId))
             {
                 return lowestCosts;
             }
@@ -35,7 +35,16 @@ namespace FrontierDispatch.Core
                 {
                     continue;
                 }
-                List<Connection> currentConnections = _world.Connections[entryId];
+
+                List<Connection> currentConnections;
+                if (_world.Connections.ContainsKey(entryId))
+                {
+                    currentConnections = _world.Connections[entryId];
+                }
+                else
+                {
+                    currentConnections = new List<Connection>();
+                }
 
                 foreach (Connection connection in currentConnections) 
                 {

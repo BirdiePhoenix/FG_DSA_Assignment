@@ -23,8 +23,8 @@ namespace FrontierDispatch.Core
             int currentBest = 0;
 
             lowestCosts[startLocationId] = 0;
-            if (!_world.Connections.ContainsKey(startLocationId) || 
-                !_world.Connections.ContainsKey(goalLocationId))
+            if (!_world.Locations.ContainsKey(startLocationId) || 
+                !_world.Locations.ContainsKey(goalLocationId))
             {
                 return new RouteResult(false, locationIds, currentBest, expandedCount);
             }
@@ -56,7 +56,15 @@ namespace FrontierDispatch.Core
                     return new RouteResult(true, locationIds, currentBest, expandedCount);
                 }
                 
-                List<Connection> currentConnections = _world.Connections[entryId];
+                List<Connection> currentConnections;
+                if (_world.Connections.ContainsKey(entryId))
+                {
+                    currentConnections = _world.Connections[entryId];
+                }
+                else
+                {
+                    currentConnections = new List<Connection>();
+                }
 
                 foreach (Connection connection in currentConnections) 
                 {

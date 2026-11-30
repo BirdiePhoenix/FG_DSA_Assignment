@@ -46,16 +46,26 @@ static void RunBaseline()
 
         Location? location = queries.FindLocationById(id);
         checksum += location?.Id ?? 0;
-        checksum += queries.FindOutgoingConnections(id).Count;
+        checksum += queries.FindOutgoingConnections(id)!.Count;
     }
     var byteCountPost = GC.GetAllocatedBytesForCurrentThread();
     var byteCountTotal = byteCountPost - byteCountPre;
     sw.Stop();
 
+    int connectionCount = 0;
+
+    foreach (var connectionList in world.Connections) 
+    {
+        foreach (Connection connection in connectionList.Value)
+        {
+            connectionCount++;
+        }
+        
+    }
     
     Console.WriteLine("Baseline world-query workload");
     Console.WriteLine($"Locations: {world.Locations.Count}");
-    Console.WriteLine($"Connections: {world.Connections.Count}");
+    Console.WriteLine($"Connections: {connectionCount}");
     Console.WriteLine($"Iterations: {iterations}");
     Console.WriteLine($"Elapsed world: {swM.ElapsedMilliseconds} ms");
     Console.WriteLine($"Elapsed: {sw.ElapsedMilliseconds} ms");

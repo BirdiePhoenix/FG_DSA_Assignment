@@ -87,6 +87,25 @@ namespace FrontierDispatch.Tests
 			Assert.That(result.Found, Is.False);
 		}
 
+		[Test]
+		public void Reachability_LocationWithNoOutgoingConnections()
+		{
+			var world = new WorldData(
+				new[]
+				{
+					new Location(101, "Farm", new WorldPosition(-5f, -2f), "Farm"),
+					new Location(501, "SpacePort", new WorldPosition(5f, 1f), "Port")
+				}, 
+				new[]
+				{
+					new Connection(101, 501, 3)
+				});
+			var query = new ReachabilityQuery(world);
+			var result = query.FindReachable(101, 10);
+			Assert.That(result.ContainsKey(101));
+			Assert.That(result.ContainsKey(501));
+		}
+
 		[Test] 
         public void Reachability_ZeroBudget_IncludesStartAtZeroCost() 
         {

@@ -109,7 +109,7 @@ Important tests/edge cases and what they demonstrate.
  Updated measurements:
     - Baseline Workload:
       Locations: 2500
-      Connections: 2500
+      Connections: 9800
       Iterations: 5000
       Elapsed world time: 3ms
       Elapsed lookup: 0ms
