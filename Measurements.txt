@@ -1,0 +1,73 @@
+Untouched 			Changed
+Test 1: 			Test 1:
+World = 1.425 			World = 4.8315
+Query = 424.0407 		Query = 0.2836
+
+Test 2: 			Test 2:
+World = 1.4906  		World = 2.8923
+Query = 418.9863 		Query = 0.2123
+
+Test 3: 			Test 3:
+World = 1.4777 			World = 2.8401
+Query = 421.2996 		Query = 0.203
+
+Test 4: 			Test 4:
+World = 1.4197 			World = 2.8975
+Query = 427.093 		Query = 0.1914
+
+Test 5: 			Test 5:
+World = 1.4021 			World = 2.8585
+Query = 423.8069 		Query = 0.1955
+
+Average World = 1.443ms		Average World = 3.264ms
+Average Query = 423.045ms	Average Query = 0.217ms
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

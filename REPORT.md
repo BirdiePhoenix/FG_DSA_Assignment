@@ -29,14 +29,14 @@ Describe important changes/retained choices, operations affected, and time/memor
 - Changed Location storage from list to dictionary
     - By changing the data structure to a dictionary, finding the location will go from an O(n)
       operation to an O(1) operation.
-    - After implementing this the baseline workload, elapsed time went down to 398ms.
+    - After implementing this the baseline workload, elapsed time went down to 391.829ms.
 - Changed Connection storage from list to dictionary with lists
     - As with the change of location storage, the operation goes from O(n) to O(1). By sorting all the connections
       into lists of FromLocationId I've removed the need of looping through all connections during lookup, instead
       there'll be a smaller amount of data to work with and potentially loop through.
-    - Here the elapsed time to look up went down to 0ms.
+    - Here the elapsed time to look up went down to 0.217ms.
         - One issue that can occur is if there's a lot of connections. The dictionary may become quite large,
-          but since the world creation time only grew from 1 ms to 3 ms, this will be worth the cost of making the lookup
+          but since the world creation time only grew from 1.443 ms to 3.264 ms, this will be worth the cost of making the lookup
           instant instead.
 
 ## 3. Algorithms and adaptation
@@ -86,13 +86,15 @@ Important tests/edge cases and what they demonstrate.
 
 ## 6. Performance investigation
 -Sorting of Locations and Connections:
+ When measuring the time I run the tests five times and then took the average value to get more precise
+ values.
  The original measurements were:
     - Baseline Workload:
       Locations: 2500
       Connections: 9800
       Iterations: 5000
-      Elapsed world time: 1ms
-      Elapsed lookup: 417ms
+      Elapsed world time (average time): 1.443ms
+      Elapsed lookup (average time): 423.045ms
       Checksum: 6,287,100
       Allocation: 440,000
  
@@ -111,8 +113,8 @@ Important tests/edge cases and what they demonstrate.
       Locations: 2500
       Connections: 9800
       Iterations: 5000
-      Elapsed world time: 3ms
-      Elapsed lookup: 0ms
+      Elapsed world time (average time): 3.264ms
+      Elapsed lookup (average time): 0.217ms
       Checksum: 6,287,100
       Allocation: 0
 
